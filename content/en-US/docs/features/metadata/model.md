@@ -212,9 +212,9 @@ In Softa, the common properties of models are extracted into two basic entities,
 Ordinary business models inherit from `BaseModel`, as shown below:
 
 ```java
-public class UserProfile extends BaseModel {
-		@Schema(description = "Name")
-    private String name;
+public class UserAccount extends BaseModel {
+    @Schema(description = "Nickname")
+    private String nickname;
 }
 ```
 
@@ -234,19 +234,19 @@ public abstract class TimelineModel extends BaseModel {
 ```
 
 ### 3.3 Business Model Definitions
-Specific business models inherit from either `BaseModel` or `TimelineModel`, as illustrated by the example of UserProfile:
+Specific business models inherit from either `BaseModel` or `TimelineModel`, as illustrated by the example of UserAccount:
 
 ```java
 @Data
-@Schema(name = "User Profile")
+@Schema(name = "User Account")
 @EqualsAndHashCode(callSuper = true)
-public class UserProfile extends BaseModel {
+public class UserAccount extends BaseModel {
 
     @Serial
     private static final long serialVersionUID = 1L;
 
-    @Schema(description = "name")
-    private String name;
+    @Schema(description = "Nickname")
+    private String nickname;
 }
 ```
 
