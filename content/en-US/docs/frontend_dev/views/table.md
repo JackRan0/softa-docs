@@ -30,7 +30,7 @@ export default function UserAccountPage() {
       orders={["createdTime", "DESC"]}
     >
       <Field fieldName="username" />
-      <Field fieldName="nickname" />
+      <Field fieldName="preferredName" />
       <Field fieldName="email" />
       <Field fieldName="mobile" />
       <Field fieldName="status" />

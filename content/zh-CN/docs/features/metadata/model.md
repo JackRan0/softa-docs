@@ -213,8 +213,8 @@
 
 ```java
 public class UserAccount extends BaseModel {
-    @Schema(description = "Nickname")
-    private String nickname;
+    @Schema(description = "Preferred Name")
+    private String preferredName;
 }
 ```
 
@@ -245,8 +245,8 @@ public class UserAccount extends BaseModel {
     @Serial
     private static final long serialVersionUID = 1L;
 
-    @Schema(description = "Nickname")
-    private String nickname;
+    @Schema(description = "Preferred Name")
+    private String preferredName;
 }
 ```
 

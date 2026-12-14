@@ -57,7 +57,7 @@ export default function EditUserAccountPage() {
       <FormBody>
         <FormSection label="General" hideHeader>
           <Field fieldName="username" />
-          <Field fieldName="nickname" />
+          <Field fieldName="preferredName" />
           <Field fieldName="email" />
           <Field fieldName="mobile" />
           <Field fieldName="status" />
@@ -622,7 +622,7 @@ function RoleUsersTableView() {
   return (
     <RelationTable orders={["username", "ASC"]} pageSize={10}>
       <Field fieldName="username" />
-      <Field fieldName="nickname" />
+      <Field fieldName="preferredName" />
       <Field fieldName="email" />
       <Field fieldName="mobile" />
       <Field fieldName="status" />
@@ -635,7 +635,7 @@ function RoleUsersFormView() {
     <ModelDialog title="User Detail">
       <FormSection label="General" hideHeader>
         <Field fieldName="username" />
-        <Field fieldName="nickname" />
+        <Field fieldName="preferredName" />
         <Field fieldName="email" />
         <Field fieldName="mobile" />
         <Field fieldName="status" />
