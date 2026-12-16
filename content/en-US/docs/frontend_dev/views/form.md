@@ -57,7 +57,7 @@ export default function EditUserAccountPage() {
       <FormBody>
         <FormSection label="General" hideHeader>
           <Field fieldName="username" />
-          <Field fieldName="nickname" />
+          <Field fieldName="preferredName" />
           <Field fieldName="email" />
           <Field fieldName="mobile" />
           <Field fieldName="status" />
@@ -622,7 +622,7 @@ function RoleUsersTableView() {
   return (
     <RelationTable orders={["username", "ASC"]} pageSize={10}>
       <Field fieldName="username" />
-      <Field fieldName="nickname" />
+      <Field fieldName="preferredName" />
       <Field fieldName="email" />
       <Field fieldName="mobile" />
       <Field fieldName="status" />
@@ -635,7 +635,7 @@ function RoleUsersFormView() {
     <ModelDialog title="User Detail">
       <FormSection label="General" hideHeader>
         <Field fieldName="username" />
-        <Field fieldName="nickname" />
+        <Field fieldName="preferredName" />
         <Field fieldName="email" />
         <Field fieldName="mobile" />
         <Field fieldName="status" />
@@ -685,12 +685,12 @@ Notes:
 
 ### OneToOne (Owned Inline)
 
-For **owned** OneToOne relationships (e.g. `UserProfile → UserAccount`), passing `formView` to a `OneToOne` field renders its related-model fields inline inside the parent form, rather than showing a reference selector.
+For **owned** OneToOne relationships (e.g. `Employee → EmployeeProfile`), passing `formView` to a `OneToOne` field renders its related-model fields inline inside the parent form, rather than showing a reference selector.
 
 - UI: inline `FormSection`(s) inside the parent form body
 - supports: edit all declared sub-fields
-- sub-fields register in the **parent RHF instance** as `{fieldName}.{subField}` (e.g. `userId.username`)
-- `getById` automatically adds `subQueries: { userId: { fields: [...] } }` derived statically from the `formView` JSX — no extra config needed
+- sub-fields register in the **parent RHF instance** as `{fieldName}.{subField}` (e.g. `employeeProfileId.preferredName`)
+- `getById` automatically adds `subQueries: { employeeProfileId: { fields: [...] } }` derived statically from the `formView` JSX — no extra config needed
 - submit default: incremental (update sends `{ id, ...onlyChangedSubFields }`; create sends full sub-object without `id`)
 - field conditions (`dependsOn`, `showWhen`) inside `formView` resolve against the sub-object scope and are correctly prefixed when watching parent form values
 - `ManyToOne` fields do **not** support `formView`; a dev-mode `console.error` is shown if misused
@@ -698,48 +698,47 @@ For **owned** OneToOne relationships (e.g. `UserProfile → UserAccount`), passi
 Usage:
 
 ```tsx
-function UserAccountOneToOneView() {
+function EmployeeProfileOneToOneView() {
   return (
-    <FormSection label="Account">
-      <Field fieldName="username" />
-      <Field fieldName="nickname" />
-      <Field fieldName="email" />
-      <Field fieldName="mobile" />
-      <Field fieldName="status" />
-      <Field fieldName="policyId" />
+    <FormSection label="Personal Information">
+      <Field fieldName="preferredName" />
+      <Field fieldName="gender" />
+      <Field fieldName="dateOfBirth" />
+      <Field fieldName="nationality" />
+      <Field fieldName="personalEmail" />
+      <Field fieldName="personalPhone" />
     </FormSection>
   );
 }
 
-export default function UserProfileFormPage() {
+export default function EmployeeFormPage() {
   return (
-    <ModelForm modelName="UserProfile">
+    <ModelForm modelName="Employee">
       <FormHeader />
       <FormToolbar />
 
       <FormBody>
         <FormSection label="General" hideHeader>
           <Field fieldName="fullName" />
-          <Field fieldName="birthDate" />
-          <Field fieldName="gender" />
+          <Field fieldName="workEmail" />
         </FormSection>
 
-        {/* OneToOne inline: renders UserAccount fields inside this form */}
-        <Field fieldName="userId" formView={UserAccountOneToOneView} />
+        {/* OneToOne inline: renders EmployeeProfile fields inside this form */}
+        <Field fieldName="employeeProfileId" formView={EmployeeProfileOneToOneView} />
       </FormBody>
     </ModelForm>
   );
 }
 ```
 
-Submit payload shape (update, only `nickname` changed):
+Submit payload shape (update, only `preferredName` changed):
 
 ```json
 {
   "id": "...",
-  "userId": {
+  "employeeProfileId": {
     "id": "...",
-    "nickname": "Alice"
+    "preferredName": "Alice"
   }
 }
 ```
@@ -748,13 +747,13 @@ Submit payload shape (create):
 
 ```json
 {
-  "userId": {
-    "username": "alice",
-    "nickname": "Alice",
-    "email": "alice@example.com",
-    "mobile": null,
-    "status": "ACTIVE",
-    "policyId": "1"
+  "employeeProfileId": {
+    "preferredName": "Alice",
+    "gender": "Female",
+    "dateOfBirth": "1990-05-17",
+    "nationality": "SG",
+    "personalEmail": "alice@example.com",
+    "personalPhone": null
   }
 }
 ```

@@ -57,7 +57,7 @@ export default function EditUserAccountPage() {
       <FormBody>
         <FormSection label="General" hideHeader>
           <Field fieldName="username" />
-          <Field fieldName="nickname" />
+          <Field fieldName="preferredName" />
           <Field fieldName="email" />
           <Field fieldName="mobile" />
           <Field fieldName="status" />
@@ -622,7 +622,7 @@ function RoleUsersTableView() {
   return (
     <RelationTable orders={["username", "ASC"]} pageSize={10}>
       <Field fieldName="username" />
-      <Field fieldName="nickname" />
+      <Field fieldName="preferredName" />
       <Field fieldName="email" />
       <Field fieldName="mobile" />
       <Field fieldName="status" />
@@ -635,7 +635,7 @@ function RoleUsersFormView() {
     <ModelDialog title="User Detail">
       <FormSection label="General" hideHeader>
         <Field fieldName="username" />
-        <Field fieldName="nickname" />
+        <Field fieldName="preferredName" />
         <Field fieldName="email" />
         <Field fieldName="mobile" />
         <Field fieldName="status" />
@@ -685,12 +685,12 @@ export default function RoleFormPage() {
 
 ### OneToOne（拥有的内联）
 
-对于**拥有的** OneToOne 关系（如 `UserProfile → UserAccount`），向 `OneToOne` 字段传递 `formView` 会在父表单内联渲染其关联模型字段，而非显示引用选择器。
+对于**拥有的** OneToOne 关系（如 `Employee → EmployeeProfile`），向 `OneToOne` 字段传递 `formView` 会在父表单内联渲染其关联模型字段，而非显示引用选择器。
 
 - UI：父表单体内的内联 `FormSection`（可多个）
 - 支持：编辑所有声明的子字段
-- 子字段在**父 RHF 实例**中注册为 `{fieldName}.{subField}`（如 `userId.username`）
-- `getById` 自动从 `formView` JSX 静态推导并添加 `subQueries: { userId: { fields: [...] } }` —— 无需额外配置
+- 子字段在**父 RHF 实例**中注册为 `{fieldName}.{subField}`（如 `employeeProfileId.preferredName`）
+- `getById` 自动从 `formView` JSX 静态推导并添加 `subQueries: { employeeProfileId: { fields: [...] } }` —— 无需额外配置
 - 提交默认：增量（更新发送 `{ id, ...onlyChangedSubFields }`；创建发送无 `id` 的完整子对象）
 - `formView` 内的字段条件（`dependsOn`、`showWhen`）针对子对象作用域解析，监听父表单值时会正确加前缀
 - `ManyToOne` 字段**不支持** `formView`；误用会在 dev 模式显示 `console.error`
@@ -698,48 +698,47 @@ export default function RoleFormPage() {
 用法：
 
 ```tsx
-function UserAccountOneToOneView() {
+function EmployeeProfileOneToOneView() {
   return (
-    <FormSection label="Account">
-      <Field fieldName="username" />
-      <Field fieldName="nickname" />
-      <Field fieldName="email" />
-      <Field fieldName="mobile" />
-      <Field fieldName="status" />
-      <Field fieldName="policyId" />
+    <FormSection label="Personal Information">
+      <Field fieldName="preferredName" />
+      <Field fieldName="gender" />
+      <Field fieldName="dateOfBirth" />
+      <Field fieldName="nationality" />
+      <Field fieldName="personalEmail" />
+      <Field fieldName="personalPhone" />
     </FormSection>
   );
 }
 
-export default function UserProfileFormPage() {
+export default function EmployeeFormPage() {
   return (
-    <ModelForm modelName="UserProfile">
+    <ModelForm modelName="Employee">
       <FormHeader />
       <FormToolbar />
 
       <FormBody>
         <FormSection label="General" hideHeader>
           <Field fieldName="fullName" />
-          <Field fieldName="birthDate" />
-          <Field fieldName="gender" />
+          <Field fieldName="workEmail" />
         </FormSection>
 
-        {/* OneToOne 内联：在此表单内渲染 UserAccount 字段 */}
-        <Field fieldName="userId" formView={UserAccountOneToOneView} />
+        {/* OneToOne 内联：在此表单内渲染 EmployeeProfile 字段 */}
+        <Field fieldName="employeeProfileId" formView={EmployeeProfileOneToOneView} />
       </FormBody>
     </ModelForm>
   );
 }
 ```
 
-提交载荷形状（更新，仅 `nickname` 变更）：
+提交载荷形状（更新，仅 `preferredName` 变更）：
 
 ```json
 {
   "id": "...",
-  "userId": {
+  "employeeProfileId": {
     "id": "...",
-    "nickname": "Alice"
+    "preferredName": "Alice"
   }
 }
 ```
@@ -748,13 +747,13 @@ export default function UserProfileFormPage() {
 
 ```json
 {
-  "userId": {
-    "username": "alice",
-    "nickname": "Alice",
-    "email": "alice@example.com",
-    "mobile": null,
-    "status": "ACTIVE",
-    "policyId": "1"
+  "employeeProfileId": {
+    "preferredName": "Alice",
+    "gender": "Female",
+    "dateOfBirth": "1990-05-17",
+    "nationality": "SG",
+    "personalEmail": "alice@example.com",
+    "personalPhone": null
   }
 }
 ```
