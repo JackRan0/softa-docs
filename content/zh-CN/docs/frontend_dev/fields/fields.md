@@ -764,8 +764,9 @@ companyId.cascadedField = "employeeId.department.companyId";
 - `Code`
 - `OneToMany`
 - `ManyToMany`
+- `JsonTree`
 
-这些布局的默认值都是 `true`。
+这些布局的默认值都是 `true`，`JsonTree` 除外：它默认只占一列，传 `fullWidth` 才占满整行——详情页上较大的值（如发送记录的模板变量）独占一行，展开时只向下延伸，旁边不留空白。
 
 ## 只读说明
 

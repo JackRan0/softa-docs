@@ -876,7 +876,11 @@ See [Relation Fields](./relations) for relation-specific behavior, query rules, 
 
 ```tsx
 <Field fieldName="config" widgetType="JsonTree" />
+
+<Field fieldName="templateVariables" widgetType="JsonTree" fullWidth widgetProps={{ defaultCollapsed: true }} />
 ```
+
+A read-only tree, one column wide by default; `fullWidth` spans the section's row, for a value that can run long once expanded. It opens with the first level expanded; `widgetProps={{ defaultCollapsed: true }}` opens it with every node collapsed — the chevrons and Expand all still open it, and the next value (the next record) opens collapsed again.
 
 JSON editor widget props:
 

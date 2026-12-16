@@ -876,7 +876,11 @@ import { RelativeTimeDisplay } from "@/components/fields/widgets/relative";
 
 ```tsx
 <Field fieldName="config" widgetType="JsonTree" />
+
+<Field fieldName="templateVariables" widgetType="JsonTree" fullWidth widgetProps={{ defaultCollapsed: true }} />
 ```
+
+只读的树形展示，默认占一列；`fullWidth` 让它占满所在分组的整行，适合展开后可能很长的值。默认展开第一层；`widgetProps={{ defaultCollapsed: true }}` 让它打开时全部折叠——箭头和 Expand all 仍可展开，换成下一个值（下一条记录）时重新折叠。
 
 JSON 编辑器 widget props：
 
