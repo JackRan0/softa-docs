@@ -768,8 +768,9 @@ Important runtime behavior:
 - `Code`
 - `OneToMany`
 - `ManyToMany`
+- `JsonTree`
 
-Default is `true` for those layouts.
+Default is `true` for those layouts, except `JsonTree`, which keeps to one column unless `fullWidth` is passed — a detail page's large value (a send record's template variables) spans the row so that expanding it grows downward with nothing beside it.
 
 ## ReadOnly Notes
 
